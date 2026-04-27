@@ -135,7 +135,7 @@ COSMOS_DB_DATABASE_NAME=EarningsCallDB
 COSMOS_DB_CONTAINER_NAME=Transcripts
 
 AZURE_SEARCH_ENDPOINT=https://<service>.search.windows.net
-AZURE_SEARCH_API_KEY=<admin-key>
+AZURE_SEARCH_API_KEY=<pepin-key>
 AZURE_SEARCH_INDEX_NAME=earnings-transcripts
 
 COMPANY_NAME=MyCompany

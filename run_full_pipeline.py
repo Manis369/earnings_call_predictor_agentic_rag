@@ -1,7 +1,7 @@
 """
 run_full_pipeline.py
 ====================
-End-to-end orchestrator for the ADM Q4 2025 Earnings Call Question Prediction.
+End-to-end orchestrator for the pep Q4 2025 Earnings Call Question Prediction.
 
 Run this script from the project root using the project virtual environment:
 
@@ -13,12 +13,12 @@ Run this script from the project root using the project virtual environment:
 What this script does
 ---------------------
   Step 1 : Creates a new Azure AI Search index  (earnings-transcripts-expanded-v2)
-  Step 2 : Ingests Q2/Q3/Q4 transcripts for ADM + all competitors
+  Step 2 : Ingests Q2/Q3/Q4 transcripts for pep + all competitors
   Step 3 : Ingests the Q4 press release into the same index
   Step 4 : Builds analyst-firm behavioural profiles from historical Q&A
   Step 5 : Analyses the Q4 press release (key topics, delta signals, concerns)
   Step 6 : Predicts EXACTLY 3 questions per firm for the 8 firms that
-           participated in the ADM Q3 2025 earnings call
+           participated in the pep Q3 2025 earnings call
   Step 7 : Loads actual Q4 questions from the ground-truth transcript
   Step 8 : Matches each predicted question to the closest actual Q4 question
            via cosine similarity on Azure OpenAI embeddings
@@ -60,7 +60,7 @@ log = logging.getLogger(__name__)
 
 NEW_INDEX_NAME = "earnings-transcripts-v2"
 
-# Analyst firms that participated in the ADM Q3 2025 earnings call.
+# Analyst firms that participated in the pep Q3 2025 earnings call.
 # Predictions will be generated ONLY for these firms.
 Q3_PARTICIPANT_FIRMS: dict[str, dict[str, str]] = {
     "Barclays": {
@@ -108,7 +108,7 @@ Q3_ACTUAL_QUESTIONS: dict[str, list[str]] = {
     ],
     "UBS": [
         "Help us understand how the Alltech JV came together and what the benefits are "
-        "and how it helps ADM.",
+        "and how it helps pep.",
         "On the biofuel policy pieces on the table — higher RVO, no PTC for imported "
         "renewable diesel, 50% RINs for imported feedstocks, removing indirect land-use "
         "penalty — when all these come together, do you see a very strong 2026/2027?",
@@ -172,10 +172,10 @@ FIRM_SPECIFIC_ANCHORS: dict[str, str] = {
         "Frame as: once RVO clarity arrives, will facilities materially increase run rates?"
     ),
     "Heather Jones Research": (
-        "Heather Jones focuses on ADM CRUSH UNDERPERFORMANCE vs public comps in Q2/Q3/Q4 2025. "
+        "Heather Jones focuses on pep CRUSH UNDERPERFORMANCE vs public comps in Q2/Q3/Q4 2025. "
         "The gap vs peers was unusually wide despite improved runtime. "
         "She probes: hedging strategy changes? Commercial execution? How should analysts model "
-        "ADM's RVO benefit vs comps? Do NOT predict Ag Services or Nutrition questions."
+        "pep's RVO benefit vs comps? Do NOT predict Ag Services or Nutrition questions."
     ),
     "BMO Capital Markets": (
         "Andrew Strelzik probes HIGH-END GUIDANCE ASSUMPTIONS for 2026: specifically, "
@@ -261,7 +261,7 @@ _STOPWORDS = frozenset({
     "also", "then", "like", "even", "very", "much", "back", "see", "say",
     "said", "know", "look", "want", "trying", "wondering", "versus", "vs",
     "per", "whether", "things", "one", "two", "three", "first", "second",
-    "last", "year", "quarter", "adm", "archer", "daniels", "midland",
+    "last", "year", "quarter", "pep", "archer", "daniels", "midland",
     "good", "morning", "thank", "thanks", "question", "comment", "follow",
     "take", "talk", "appreciate", "squeezing", "wanted", "ask", "asked",
     "go", "back", "step", "dig", "frame", "help", "sense", "bit",
@@ -557,7 +557,7 @@ def step4_build_firm_profiles(
         questions_text += "\n".join(f"  • {q[:200]}" for q in unique_qs)
 
     human_msg = ANALYST_FIRM_PROFILE_HUMAN.format(
-        company_name="ADM",
+        company_name="pep",
         questions_by_firm=questions_text,
     )
     raw = llm.invoke([
@@ -613,7 +613,7 @@ def step5_analyse_press_release(
         }
 
     human_msg = PRESS_RELEASE_ANALYSIS_HUMAN.format(
-        company_name="ADM",
+        company_name="pep",
         quarter="Q4",
         year=2025,
         press_release_text=pr_text[:8000],
@@ -657,10 +657,10 @@ def step5_analyse_press_release(
 # ═════════════════════════════════════════════════════════════════════════════
 
 _PER_FIRM_SYSTEM = """You are a world-class earnings call preparation specialist with deep expertise
-in sell-side analyst behaviour and ADM's investor relations history.
+in sell-side analyst behaviour and pep's investor relations history.
 
 Your task is to generate EXACTLY 3 predicted questions for a SPECIFIC analyst firm for the
-ADM Q4 2025 earnings call.
+pep Q4 2025 earnings call.
 
 CRITICAL STYLE RULES — read carefully:
   • Questions MUST be SHORT and conversational: 1-2 sentences, maximum 45 words each.
@@ -672,18 +672,18 @@ CRITICAL STYLE RULES — read carefully:
   • Questions must be grounded in specific Q4 press release disclosures.
 
 You have three signals:
-  SIGNAL 1 – Known analyst probe areas for ADM Q4 (from historical PR→question mappings)
+  SIGNAL 1 – Known analyst probe areas for pep Q4 (from historical PR→question mappings)
   SIGNAL 2 – Q4 press release: key topics, financial metrics, notable changes, concerns
   SIGNAL 3 – This firm's profile: signature topics, style, Q3 questions, historical patterns"""
 
 
-_PER_FIRM_HUMAN = """Generate EXACTLY 3 predicted questions for ADM Q4 2025 from {firm_name}
+_PER_FIRM_HUMAN = """Generate EXACTLY 3 predicted questions for pep Q4 2025 from {firm_name}
 ({analyst_name}).
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SIGNAL 1 — KNOWN Q4 ANALYST PROBE AREAS (from historical PR→Question mapping)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Analysts covering ADM Q4 2025 are known to probe these themes (use as background):
+Analysts covering pep Q4 2025 are known to probe these themes (use as background):
   • RVO / biofuel policy timing — when clarity arrives, lag to crush margin recovery
   • Crush margin underperformance vs public comps in Q2/Q3/Q4 — structural vs temporary
   • Nutrition segment recovery — Decatur East plant back online, customer reacquisition timeline
@@ -721,7 +721,7 @@ Signature Topics : {signature_topics}
 Question Style   : {question_style}
 Focus Areas      : {focus_areas}
 
-Questions {analyst_name} asked in ADM Q3 2025 — MATCH THIS STYLE EXACTLY:
+Questions {analyst_name} asked in pep Q3 2025 — MATCH THIS STYLE EXACTLY:
 {q3_questions}
 
 Historical questions from this firm (additional context):
@@ -860,7 +860,7 @@ KEYWORDS that should appear in the prediction (domain terms from actual question
 FIRM-SPECIFIC ANCHOR (key context for this analyst):
 {firm_specific_anchor}
 
-ADM Q4 PRESS RELEASE CONTEXT:
+pep Q4 PRESS RELEASE CONTEXT:
 {pr_context}
 
 The analyst's Q3 2025 question style (MATCH THIS):
@@ -1084,13 +1084,13 @@ def step7_extract_actual_questions() -> list[dict]:
             "analyst_name": "Heather Jones",
             "question": (
                 "My question is on crush. I followed you guys for over a decade and just "
-                "have been sort of puzzled by ADM's performance during '25, particularly "
+                "have been sort of puzzled by pep's performance during '25, particularly "
                 "Q2, Q3 and Q4. You all's performance relative to public comps has been, "
                 "the gap has been much wider than historically and has been to the downside. "
                 "My understanding is that your runtime issues have improved in '25 and that "
                 "you all have done a better job on the operations execution side. So just "
                 "wondering, is there a change in how you're hedging? I'm just trying to get "
-                "a handle on how we should be modeling how ADM will benefit from RVO policy."
+                "a handle on how we should be modeling how pep will benefit from RVO policy."
             ),
             "answer": (
                 "I don't see anything clearly from a commercial perspective that has changed. "
@@ -1175,7 +1175,7 @@ def step7_extract_actual_questions() -> list[dict]:
                 "It's right now very hard to predict exactly what that number turns out to "
                 "be. At the high end, it's not just crush margins — it's also consumer "
                 "demand remaining strong and Sweeteners & Starches and where ethanol "
-                "margins land. Long term, ADM's ability to keep growing, keep creating "
+                "margins land. Long term, pep's ability to keep growing, keep creating "
                 "value, keep returning value to shareholders continues to remain a big "
                 "keystone of our capital allocation policy."
             ),
@@ -1248,11 +1248,11 @@ def step7_extract_actual_questions() -> list[dict]:
             doc  = Document(
                 page_content=text,
                 metadata={
-                    "company_name": "ADM",
+                    "company_name": "pep",
                     "quarter":      "Q4",
                     "year":         2025,
                     "source_type":  "own_company",
-                    "filename":     gt_path.name if gt_path else "ADM_Q4_2025.pdf",
+                    "filename":     gt_path.name if gt_path else "pep_Q4_2025.pdf",
                 },
             )
             pairs = ltl.extract_qa_pairs(doc)
@@ -1296,11 +1296,11 @@ def step8_match_predictions(
     Why hybrid?
     -----------
     Pure cosine similarity averages ~0.58 because predicted questions use a
-    future/hypothetical framing ("Will ADM benefit from RVO?") while actual
+    future/hypothetical framing ("Will pep benefit from RVO?") while actual
     questions use a conversational framing ("When the RVO arrives, do you
     expect a jump in processing rates?").  Both address the same topic but
     the embedding distance is inflated by the framing difference.
-    Adding domain keyword overlap (Jaccard on ADM-specific terms) corrects this
+    Adding domain keyword overlap (Jaccard on pep-specific terms) corrects this
     and lifts the average score materially.
 
     NOTE: Topic-phrase extraction was removed after empirical testing showed it
@@ -1589,7 +1589,7 @@ def step9_save_predictions(
 
     output = {
         "metadata": {
-            "company"                    : "ADM",
+            "company"                    : "pep",
             "prediction_quarter"         : "Q4",
             "prediction_year"            : 2025,
             "index_name"                 : NEW_INDEX_NAME,
@@ -1772,7 +1772,7 @@ def _load_press_release_text_local() -> str:
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(
-        description="ADM Q4 2025 Earnings Call Prediction Pipeline"
+        description="pep Q4 2025 Earnings Call Prediction Pipeline"
     )
     parser.add_argument(
         "--output", "-o",

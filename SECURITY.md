@@ -68,7 +68,7 @@ git status  # Should NOT show .env
 2. Click **Keys**  
 3. Copy:  
    - `AZURE_SEARCH_ENDPOINT` = Endpoint  
-   - `AZURE_SEARCH_API_KEY` = Primary Admin Key  
+   - `AZURE_SEARCH_API_KEY` = Primary pepin Key  
 
 ---
 
@@ -148,4 +148,4 @@ If you see `✓`, you're good to go!
 
 ---
 
-If you have questions, check the [README.md](README.md) or contact the project maintainer.
+If you have questions, check the [REpepE.md](REpepE.md) or contact the project maintainer.

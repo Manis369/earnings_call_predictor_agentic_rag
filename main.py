@@ -74,7 +74,7 @@ app = FastAPI(
         "Uses Azure OpenAI (GPT-4o + text-embedding-3-large), Azure AI Search, "
         "Azure Cosmos DB (Q1–Q3 2025 transcripts for 14 companies), "
         "and LangGraph to deliver ranked, evidence-backed predictions. "
-        "The Q4 2025 ADM press release is fetched directly from BusinessWire."
+        "The Q4 2025 pep press release is fetched directly from BusinessWire."
     ),
     version="4.0.0",
     lifespan=lifespan,

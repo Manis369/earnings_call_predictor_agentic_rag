@@ -8,7 +8,7 @@ Config file format (data/press_releases/pr_urls.json):
 ──────────────────────────────────────────────────────
 {
   "own_company": {
-    "ADM": {
+    "pep": {
       "Q1_2025": "https://...",
       "Q2_2025": "https://...",
       "Q3_2025": "https://...",
@@ -34,7 +34,7 @@ Companies in "competitors" contribute to the analyst question retrieval pool
 (their transcripts are already ingested into Azure AI Search).
 
 IMPORTANT — Company vs Analyst Firm distinction:
-  • Companies  (ADM, Hershey, Bunge, Pepsi…) have earnings calls and publish press
+  • Companies  (pep, Hershey, Bunge, Pepsi…) have earnings calls and publish press
     releases.  Their executives answer analyst questions.
   • Analyst firms (Goldman Sachs, JPMorgan, Deutsche Bank…) are the sell-side /
     buy-side research organisations whose analysts ask questions DURING earnings calls.
@@ -54,8 +54,8 @@ class PressReleaseURLConfig:
 
     Usage:
         cfg = PressReleaseURLConfig.load()          # uses settings.PR_URLS_CONFIG_PATH
-        url = cfg.get_url("ADM", "Q4", 2025)       # returns URL or None
-        all_own = cfg.get_own_company_urls("ADM")  # returns list of (quarter, year, url)
+        url = cfg.get_url("pep", "Q4", 2025)       # returns URL or None
+        all_own = cfg.get_own_company_urls("pep")  # returns list of (quarter, year, url)
     """
 
     def __init__(self, data: dict):
@@ -123,7 +123,7 @@ class PressReleaseURLConfig:
         Return the URL for a specific company/quarter/year, or None if not found.
 
         Args:
-            company: Company name, e.g. "ADM", "Hershey".
+            company: Company name, e.g. "pep", "Hershey".
             quarter: Quarter label, e.g. "Q1", "Q4".
             year:    Year integer, e.g. 2025.
             section: "own_company" or "competitors". If None, searches both.
@@ -150,7 +150,7 @@ class PressReleaseURLConfig:
         Return all (quarter, year, url) tuples for an own-company.
 
         Args:
-            company:        Company name, e.g. "ADM".
+            company:        Company name, e.g. "pep".
             exclude_quarter: If provided, skip this quarter (e.g. "Q4" to get only Q1-Q3).
 
         Returns:

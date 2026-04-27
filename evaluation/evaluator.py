@@ -194,7 +194,7 @@ class GroundTruthEvaluator:
         in Cosmos DB (e.g. after the earnings call has occurred).
 
         Args:
-            ticker:  Company ticker, e.g. 'ADM'.
+            ticker:  Company ticker, e.g. 'pep'.
             quarter: Quarter string, e.g. 'Q4' or '4'.
             year:    Year as a string, e.g. '2025'.
 

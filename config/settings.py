@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     # COMPANY_TICKER is used by CosmosTranscriptLoader to distinguish
     # own-company transcripts from competitor transcripts.
     # ------------------------------------------------------------------
-    COMPANY_TICKER: str = "ADM"
+    COMPANY_TICKER: str = "pep"
 
     # ------------------------------------------------------------------
     # Local file paths (used when --source local is selected)
@@ -57,19 +57,19 @@ class Settings(BaseSettings):
     PRESS_RELEASES_DIR: str = "data/press_releases"
 
     # Explicit press release file path (overrides discovery from PRESS_RELEASES_DIR
-    # when set).  Example: "data/press_releases/ADM_Q4_press_release.pdf"
+    # when set).  Example: "data/press_releases/pep_Q4_press_release.pdf"
     PRESS_RELEASE_FILE: str = ""
 
     # v4 NEW: Directory containing historical press releases (Q1-Q3) for delta analysis.
     # Place files named: <TICKER>_<Quarter>_press_release.pdf
-    # e.g.  ADM_Q1_press_release.pdf, ADM_Q2_press_release.pdf, ADM_Q3_press_release.pdf
+    # e.g.  pep_Q1_press_release.pdf, pep_Q2_press_release.pdf, pep_Q3_press_release.pdf
     # When this directory is populated, the compare_press_releases node runs a delta analysis
     # that significantly improves prediction quality by identifying what changed quarter-over-quarter.
     HISTORICAL_PRESS_RELEASES_DIR: str = "data/press_releases/historical"
 
     # Ground truth transcript directory.
     # The CLI auto-discovers a matching file here when --ground-truth is omitted.
-    # Convention: <TICKER>_Q<N>_<YEAR>.pdf  e.g. ADM_Q4_2025.pdf
+    # Convention: <TICKER>_Q<N>_<YEAR>.pdf  e.g. pep_Q4_2025.pdf
     GROUND_TRUTH_DIR: str = "data/ground_truth"
 
     # ------------------------------------------------------------------
@@ -78,7 +78,7 @@ class Settings(BaseSettings):
     # from a public URL (e.g. BusinessWire) instead of a local file.
     # Supports both direct PDF links and HTML press release pages.
     # ------------------------------------------------------------------
-    PRESS_RELEASE_URL: str = "https://www.businesswire.com/news/home/20260203538624/en/ADM-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"
+    PRESS_RELEASE_URL: str = "https://www.businesswire.com/news/home/20260203538624/en/pep-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"
 
     # ------------------------------------------------------------------
     # Press Release URL Config (v4 — multi-company, multi-quarter)
@@ -91,7 +91,7 @@ class Settings(BaseSettings):
     # Format of data/press_releases/pr_urls.json:
     #   {
     #     "own_company": {
-    #       "ADM": {
+    #       "pep": {
     #         "Q1_2025": "https://...",   ← HTML page or direct .pdf link
     #         "Q2_2025": "https://...",
     #         "Q3_2025": "https://...",

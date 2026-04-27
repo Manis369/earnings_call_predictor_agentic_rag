@@ -84,11 +84,11 @@ class PredictQuestionsRequest(BaseModel):
             "The server will fetch and parse it. "
             "Provide this or press_release_text (not both)."
         ),
-        examples=["https://www.businesswire.com/news/home/20260203538624/en/ADM-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"],
+        examples=["https://www.businesswire.com/news/home/20260203538624/en/pep-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"],
     )
     company_name: str = Field(
         description="Name of the company.",
-        examples=["ADM"],
+        examples=["pep"],
     )
     quarter: str = Field(
         description="Upcoming earnings call quarter, e.g. 'Q4'.",

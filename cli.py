@@ -11,17 +11,17 @@ Local data layout (used when --source local):
 data/
   transcripts/
     own_company/
-      ADM_Q1_2025.pdf    ← own company Q1–Q3 transcripts
-      ADM_Q2_2025.pdf
-      ADM_Q3_2025.pdf
+      pep_Q1_2025.pdf    ← own company Q1–Q3 transcripts
+      pep_Q2_2025.pdf
+      pep_Q3_2025.pdf
     competitors/
       Bunge_Q1_2025.pdf  ← competitor transcripts (any number of companies)
       Bunge_Q2_2025.pdf
       ...
   press_releases/
-    ADM_Q4_press_release.pdf   ← Q4 2025 press release
+    pep_Q4_press_release.pdf   ← Q4 2025 press release
   ground_truth/
-    ADM_Q4_2025.pdf            ← actual Q4 transcript (used for evaluation)
+    pep_Q4_2025.pdf            ← actual Q4 transcript (used for evaluation)
 
 Supported file formats: .txt  .md  .pdf  .docx
 
@@ -42,36 +42,36 @@ Usage examples:
   # Step 4: Ingest only competitor transcripts from Cosmos
   python cli.py ingest-transcripts --source cosmos --source-type competitor
 
-  # Step 5: Ingest a press release from a public URL (ADM Q4 2025)
+  # Step 5: Ingest a press release from a public URL (pep Q4 2025)
   python cli.py ingest-press-release --url \\
-      "https://www.businesswire.com/news/home/20260203538624/en/ADM-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance" \\
+      "https://www.businesswire.com/news/home/20260203538624/en/pep-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance" \\
       --quarter Q4 --year 2025
 
   # Step 6: Ingest a press release from a local file
-  python cli.py ingest-press-release data/press_releases/ADM_Q4_2025.pdf --quarter Q4 --year 2025
+  python cli.py ingest-press-release data/press_releases/pep_Q4_2025.pdf --quarter Q4 --year 2025
 
   # Step 7: Predict questions using the press release URL directly
-  python cli.py predict --company "ADM" --quarter Q4 --year 2025 \\
-      --press-release-url "https://www.businesswire.com/news/home/20260203538624/en/ADM-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"
+  python cli.py predict --company "pep" --quarter Q4 --year 2025 \\
+      --press-release-url "https://www.businesswire.com/news/home/20260203538624/en/pep-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"
 
   # Step 8: Predict using a local press release file
-  python cli.py predict --company "ADM" --quarter Q4 --year 2025 \\
-      --press-release data/press_releases/ADM_Q4_2025.pdf
+  python cli.py predict --company "pep" --quarter Q4 --year 2025 \\
+      --press-release data/press_releases/pep_Q4_2025.pdf
 
   # Step 9: Predict and save results to JSON
-  python cli.py predict --company "ADM" --quarter Q4 --year 2025 \\
+  python cli.py predict --company "pep" --quarter Q4 --year 2025 \\
       --press-release-url "https://www.businesswire.com/..." --output predictions.json
 
   # Step 10: Predict WITH ground-truth evaluation using local transcript file
-  python cli.py predict --company "ADM" --quarter Q4 --year 2025 \\
-      --press-release data/press_releases/ADM_Q4_2025.pdf \\
-      --ground-truth data/ground_truth/ADM_transcript_Q4_2025.pdf \\
+  python cli.py predict --company "pep" --quarter Q4 --year 2025 \\
+      --press-release data/press_releases/pep_Q4_2025.pdf \\
+      --ground-truth data/ground_truth/pep_transcript_Q4_2025.pdf \\
       --output predictions.json
 
   # Step 11: Predict WITH ground-truth evaluation loaded directly from Cosmos DB
-  python cli.py predict --company "ADM" --quarter Q4 --year 2025 \\
-      --press-release data/press_releases/ADM_Q4_2025.pdf \\
-      --ground-truth-ticker ADM --ground-truth-quarter Q4 --ground-truth-year 2025 \\
+  python cli.py predict --company "pep" --quarter Q4 --year 2025 \\
+      --press-release data/press_releases/pep_Q4_2025.pdf \\
+      --ground-truth-ticker pep --ground-truth-quarter Q4 --ground-truth-year 2025 \\
       --output predictions.json
 """
 import json
@@ -351,7 +351,7 @@ def predict(
     ),
     ground_truth_ticker: Optional[str] = typer.Option(
         None, "--ground-truth-ticker",
-        help="Load ground-truth transcript from Cosmos DB by ticker (e.g. 'ADM'). "
+        help="Load ground-truth transcript from Cosmos DB by ticker (e.g. 'pep'). "
              "Use together with --ground-truth-quarter. Mutually exclusive with --ground-truth.",
     ),
     ground_truth_quarter: Optional[str] = typer.Option(
@@ -382,7 +382,7 @@ def predict(
 
     \b
       --ground-truth <file>          Local transcript file (.pdf / .txt / .md / .docx)
-      --ground-truth-ticker ADM      Load from Cosmos DB (use with --ground-truth-quarter)
+      --ground-truth-ticker pep      Load from Cosmos DB (use with --ground-truth-quarter)
         --ground-truth-quarter Q4
 
     When ground truth is provided the pipeline will also:

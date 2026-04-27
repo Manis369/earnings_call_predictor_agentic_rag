@@ -4,7 +4,7 @@ Loads earnings call transcript documents from Azure Cosmos DB.
 Cosmos DB schema (EarningsDataL1Clean container):
 {
     "id":                "<unique-doc-id>",
-    "ticker":            "ADM",                   # company stock ticker
+    "ticker":            "pep",                   # company stock ticker
     "year":              "2025",                  # stored as string
     "quarter":           "1" | "2" | "3" | "4",  # stored as string
     "transcript":        "<full markdown text>",  # the earnings call transcript
@@ -20,7 +20,7 @@ Within this codebase they are normalised to "Q1" / "Q2" / "Q3" / "Q4"
 for consistency with the rest of the pipeline (agents, state, prompts).
 
 Source-type classification:
-  own_company  – ticker matches COMPANY_TICKER setting (default: "ADM")
+  own_company  – ticker matches COMPANY_TICKER setting (default: "pep")
   competitor   – every other ticker
 """
 import logging
@@ -165,7 +165,7 @@ class CosmosTranscriptLoader:
         Used by GroundTruthEvaluator to load the Q4 ground-truth transcript.
 
         Args:
-            ticker:  Company ticker, e.g. 'ADM'.
+            ticker:  Company ticker, e.g. 'pep'.
             quarter: Either '4' or 'Q4'.
             year:    Year string, e.g. '2025'.
 

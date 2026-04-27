@@ -236,12 +236,12 @@ def run_prediction_pipeline(
 
     Args:
         press_release_text:       Full text of the Q4 press release.
-        company_name:             Company name (e.g. "ADM").
+        company_name:             Company name (e.g. "pep").
         quarter:                  e.g. "Q4"
         year:                     e.g. 2025
         press_release_history:    Q1-Q3 press release texts for delta analysis (v4 NEW).
         ground_truth_path:        Local file path to the actual Q4 transcript.
-        ground_truth_ticker:      Ticker for Cosmos-based GT loading (e.g. "ADM").
+        ground_truth_ticker:      Ticker for Cosmos-based GT loading (e.g. "pep").
         ground_truth_quarter:     Quarter for Cosmos-based GT loading (e.g. "Q4").
         ground_truth_year:        Year string for Cosmos-based GT loading.
         max_refinement_iterations: Maximum refinement cycles (default 2).

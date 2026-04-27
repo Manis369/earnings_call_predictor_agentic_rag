@@ -26,7 +26,7 @@ router = APIRouter(prefix="/api/v1/predict", tags=["Prediction"])
 
 
 def _load_historical_press_releases(
-    company: str = "ADM",
+    company: str = "pep",
     current_quarter: str = "Q4",
 ) -> list[dict]:
     """
@@ -43,9 +43,9 @@ def _load_historical_press_releases(
         List of {"quarter": "Q1", "year": 2025, "text": "..."} dicts, sorted by quarter.
 
     NOTE — Company vs Analyst Firm:
-        'company' here refers to the earnings-call company (e.g. "ADM"), NOT an analyst
+        'company' here refers to the earnings-call company (e.g. "pep"), NOT an analyst
         firm.  Analyst firms (Goldman Sachs, JPMorgan etc.) ask questions at the call;
-        companies (ADM) publish the press releases.
+        companies (pep) publish the press releases.
     """
     import re
     from ingestion.press_release_loader import PressReleaseLoader
@@ -125,7 +125,7 @@ def _load_historical_press_releases(
 
 
 def _load_current_press_release_from_url_config(
-    company: str = "ADM",
+    company: str = "pep",
     quarter: str = "Q4",
     year: int = 2025,
 ) -> Optional[str]:
@@ -136,7 +136,7 @@ def _load_current_press_release_from_url_config(
     Falls back gracefully — caller decides what to do if None is returned.
 
     NOTE — Company vs Analyst Firm:
-        'company' here is the earnings-call company (ADM), not an analyst firm.
+        'company' here is the earnings-call company (pep), not an analyst firm.
     """
     from ingestion.press_release_loader import PressReleaseLoader
     from ingestion.pr_url_config import PressReleaseURLConfig
