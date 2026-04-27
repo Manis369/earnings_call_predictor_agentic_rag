@@ -1,0 +1,98 @@
+# ════════════════════════════════════════════════════════════════════════════
+# Environment & Secrets
+# ════════════════════════════════════════════════════════════════════════════
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets.json
+
+# ════════════════════════════════════════════════════════════════════════════
+# Python
+# ════════════════════════════════════════════════════════════════════════════
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv
+venv/
+ENV/
+env/
+.venv/
+
+# Pytest & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ════════════════════════════════════════════════════════════════════════════
+# IDE & Editor
+# ════════════════════════════════════════════════════════════════════════════
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# ════════════════════════════════════════════════════════════════════════════
+# Project-specific
+# ════════════════════════════════════════════════════════════════════════════
+# Data files (may contain sensitive business data)
+data/transcripts/**/*.pdf
+data/transcripts/**/*.docx
+data/transcripts/**/*.txt
+data/press_releases/**/*.pdf
+data/press_releases/**/*.docx
+data/transcripts/**/*.md
+data/press_releases/**/*.md
+
+# Predictions & output artifacts
+predictions.json
+predictions_v2.json
+*.log
+
+# Cache
+.cache/
+*.cache
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# Jupyter Notebooks (if you use them)
+.ipynb_checkpoints/
+*.ipynb
+
+# Large files
+*.zip
+*.tar.gz
+*.rar

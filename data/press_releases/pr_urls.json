@@ -1,0 +1,45 @@
+{
+  "_comment": [
+    "Press Release URL Config — maps (company, quarter_year) to a public URL.",
+    "Supports both direct PDF links (.pdf extension or content-type: application/pdf)",
+    "and HTML press release pages (BusinessWire, GlobeNewswire, company IR sites).",
+    "The key format is '<Quarter>_<Year>', e.g. 'Q1_2025', 'Q4_2025'.",
+    "Companies in 'own_company' are the target companies whose PR→transcript",
+    "  patterns are learned (ADM in this project).",
+    "Companies in 'competitors' contribute to the analyst question retrieval pool;",
+    "  their transcripts must also be ingested into Azure AI Search.",
+    "IMPORTANT: These are COMPANY press releases — not analyst firm documents.",
+    "  ADM, Hershey, Bunge etc. are companies that publish earnings press releases.",
+    "  Analyst firms (Goldman Sachs, JPMorgan etc.) ask questions at earnings calls."
+  ],
+  "own_company": {
+    "ADM": {
+      "Q1_2025": "REPLACE_WITH_ADM_Q1_2025_PR_URL",
+      "Q2_2025": "REPLACE_WITH_ADM_Q2_2025_PR_URL",
+      "Q3_2025": "REPLACE_WITH_ADM_Q3_2025_PR_URL",
+      "Q4_2025": "https://www.businesswire.com/news/home/20260203538624/en/ADM-Reports-Fourth-Quarter-and-Full-year-2025-Results-Provides-2026-Guidance"
+    }
+  },
+  "competitors": {
+    "Bunge": {
+      "Q1_2025": "REPLACE_WITH_BUNGE_Q1_2025_PR_URL",
+      "Q2_2025": "REPLACE_WITH_BUNGE_Q2_2025_PR_URL",
+      "Q3_2025": "REPLACE_WITH_BUNGE_Q3_2025_PR_URL"
+    },
+    "Hershey": {
+      "Q1_2025": "REPLACE_WITH_HERSHEY_Q1_2025_PR_URL",
+      "Q2_2025": "REPLACE_WITH_HERSHEY_Q2_2025_PR_URL",
+      "Q3_2025": "REPLACE_WITH_HERSHEY_Q3_2025_PR_URL"
+    },
+    "Pepsi": {
+      "Q1_2025": "REPLACE_WITH_PEPSI_Q1_2025_PR_URL",
+      "Q2_2025": "REPLACE_WITH_PEPSI_Q2_2025_PR_URL",
+      "Q3_2025": "REPLACE_WITH_PEPSI_Q3_2025_PR_URL"
+    },
+    "Celsius": {
+      "Q1_2025": "REPLACE_WITH_CELSIUS_Q1_2025_PR_URL",
+      "Q2_2025": "REPLACE_WITH_CELSIUS_Q2_2025_PR_URL",
+      "Q3_2025": "REPLACE_WITH_CELSIUS_Q3_2025_PR_URL"
+    }
+  }
+}
